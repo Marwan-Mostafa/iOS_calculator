@@ -1,6 +1,6 @@
 let runningTotal = 0;
 let buffer = "0";
-let previousOperator;
+let previousOperator = null;
 const screen = document.querySelector(".screen");
 
 function buttonClick(value) {
@@ -26,7 +26,7 @@ function handleMath(value) {
     return;
   }
 
-  const intBuffer = parseInt(buffer);
+  const intBuffer = parseFloat(buffer);
   if (runningTotal === 0) {
     runningTotal = intBuffer;
   } else {
@@ -55,15 +55,16 @@ function handleSymbol(value) {
     case "C":
       buffer = "0";
       runningTotal = 0;
+      previousOperator = null;
       break;
     case "=":
       if (previousOperator === null) {
         // need two numbers to do math
         return;
       }
-      flushOperation(parseInt(buffer));
+      flushOperation(parseFloat(buffer));
       previousOperator = null;
-      buffer = +runningTotal;
+      buffer = String(runningTotal);
       runningTotal = 0;
       break;
     case "←":
@@ -90,6 +91,7 @@ function init() {
   document
     .querySelector(".calc-buttons")
     .addEventListener("click", function (event) {
+      if (!event.target.matches("button")) return;
       buttonClick(event.target.innerText);
     });
 }
